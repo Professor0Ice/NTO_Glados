@@ -620,5 +620,31 @@
   {
     "name": "debt_payoff_job_pitch",
     "all": [["дам работ*", "дадим работ*"], ["закроешь все свои кредит*", "закроешь свои кредит*"], ["пиши научу"]]
+  },
+  {
+    "name": "paid_negative_review_order",
+    "all": [[
+      "кто сможет написать негативн* отзыв* конкурент*",
+      "кто сможет написать отрицательн* отзыв* конкурент*",
+      "нужны негативн* отзыв* конкурент*"
+    ]],
+    "features": ["task_payment"],
+    "ban_newcomer": true
+  },
+  {
+    "name": "generous_paid_help_offer",
+    "all": [["много заплачу запомощь"]],
+    "features": ["private_contact"],
+    "ban_newcomer": true
+  },
+  {
+    "name": "sample_booking_with_weight",
+    "all": [["пробник* в наличи*"], ["по записи"]],
+    "features": ["sample_weight_listing", "private_contact"]
+  },
+  {
+    "name": "quick_cash_topic_without_experience",
+    "all": [["темк*"], ["без опыт*"]],
+    "features": ["brief_cash_task"]
   }
 ]

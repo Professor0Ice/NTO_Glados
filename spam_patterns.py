@@ -36,12 +36,15 @@ PAYMENT_AMOUNT = re.compile(PAY_AMOUNT)
 BARE_CASH = r"[0-9]{1,3}(?: [0-9]{3})+|[0-9]{3,7}"
 TASK_AMOUNT = rf"(?:{PAY_VALUE}|(?:{BARE_CASH})(?![\w.,:%]|\s*(?:бал|очк|шаг|кадр)\w*))"
 TASK_PAYMENT = re.compile(
-    rf"(?<!\w)(?<!не )(?:плачу|заплачу|выплачу|оплата)\s*[:—–-]?\s*(?:(?:от|до)\s*)?{TASK_AMOUNT}"
+    rf"(?<!\w)(?<!не )(?:плачу|заплачу|выплачу|оплата)\s*[:—–-]?\s*(?:(?:от|до|по)\s*)?{TASK_AMOUNT}"
     rf"|(?<![\w.,:]){TASK_AMOUNT}\s+(?:(?:плачу|заплачу|выплачу)(?!\w)|в конце(?!\w))"
     r"|(?<!\w)(?<!не )(?:(?:заплачу|выплачу)(?=\s*(?:[.!;,]|$))"
     r"|(?:оплачу|заплачу за)\s+(?:эту\s+)?(?:работу|задачу)(?!\w))")
 DAILY_CASH = re.compile(rf"(?<![\w.,:]){TASK_AMOUNT}\s+(?:в|за)\s+день(?!\w)")
 CASH_LOAN = re.compile(rf"(?<!\w)(?<!не )дам\s+в\s+долг\s+(?:(?:от|до)\s*)?{TASK_AMOUNT}")
+SAMPLE_WEIGHT_LISTING = re.compile(r"(?<!\w)веса\s+по\s+[0-9]+[.,][0-9]+(?![\w.,])")
+BRIEF_CASH_TASK = re.compile(
+    rf"(?<![\w.,:]){TASK_AMOUNT}\s+за\s+(?:[1-9]|[1-5][0-9]|60)\s+мин(?:ут(?:у|ы)?)?(?!\w)")
 UNDERAGE_OFFER = re.compile(
     r"^[^\w]*(?:переспать|секс)\s+с\s+[^|]{1,100}?"
     r"(?<!\w)(?:(?:от|с|до)\s+(?:[1-9]|1[0-7])|(?:[1-9]|1[0-7])\s*[-–—]\s*(?:1[0-9]|2[0-9]))"
@@ -68,7 +71,7 @@ FEATURES = {"private_contact", "contact_prompt", "payment_amount", "periodic_pay
             "adjacent_periodic_pay", "direct_job_offer", "direct_sample_offer",
             "offer_amount_before_help", "short_work_duration", "payment_commitment",
             "explicit_payment_offer", "euro_daily_pay", "task_payment", "daily_cash",
-            "cash_loan_offer", "underage_offer"}
+            "cash_loan_offer", "underage_offer", "sample_weight_listing", "brief_cash_task"}
 
 
 def has_feature(text: str, name: str) -> bool:
@@ -96,6 +99,10 @@ def has_feature(text: str, name: str) -> bool:
         return bool(CASH_LOAN.search(text))
     if name == "underage_offer":
         return bool(UNDERAGE_OFFER.search(text))
+    if name == "sample_weight_listing":
+        return bool(SAMPLE_WEIGHT_LISTING.search(text))
+    if name == "brief_cash_task":
+        return bool(BRIEF_CASH_TASK.search(text))
     if name == "short_work_duration":
         return bool(SHORT_WORK_DURATION.search(text))
     if name == "adjacent_periodic_pay":
